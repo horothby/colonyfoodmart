@@ -176,6 +176,16 @@
     .cfm-promo-steps { grid-column: 2; grid-row: 2; }
     .cfm-promo-cta { grid-column: 2; grid-row: 3; }
 
+    /* video ad: text left, phone-sized video right */
+    .cfm-ad {
+      display: grid !important; grid-template-columns: minmax(0, 520px) 320px;
+      justify-content: center; column-gap: 96px; align-items: center;
+      padding-top: 64px !important; padding-bottom: 16px !important;
+    }
+    .cfm-ad-intro { max-width: 46ch; }
+    .cfm-ad-intro p { font-size: 18px !important; }
+    .cfm-ad-video { width: 100% !important; margin: 0 !important; }
+
     /* store photos + beaches */
     .cfm-photos { padding-top: 64px !important; padding-bottom: 64px !important; }
     .cfm-store, .cfm-beaches { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important; gap: 16px !important; }
@@ -388,6 +398,22 @@
       </div>
     </div>
 
+    <div id="video" class="cfm-ad cfm-sec" style="padding:8px 22px 36px">
+      <div class="cfm-ad-intro">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:800;color:#0E7C73"><span style="width:18px;height:4px;border-radius:4px;background:#FFD400"></span>{{ adKicker }}</div>
+        <h2 class="cfm-h2" style="font-family:Outfit,sans-serif;font-weight:800;font-size:23px;margin:8px 0 8px">{{ adTitle }}</h2>
+        <p style="font-size:16px;line-height:1.55;color:#3E5F5C;margin:0;text-wrap:pretty">{{ adSub }}</p>
+        <div role="group" aria-label="{{ adLangLabel }}" style="display:inline-flex;gap:4px;margin-top:16px;background:#F1F5F4;padding:4px;border-radius:999px">
+          <button type="button" aria-pressed="{{ adEnPressed }}" onClick="{{ setAdEn }}" style="border:0;cursor:pointer;font-family:Outfit,sans-serif;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;background:{{ adEnBg }};color:{{ adEnFg }}">English &amp; Español</button>
+          <button type="button" lang="pap" aria-pressed="{{ adPaPressed }}" onClick="{{ setAdPa }}" style="border:0;cursor:pointer;font-family:Outfit,sans-serif;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;background:{{ adPaBg }};color:{{ adPaFg }}">Papiamento</button>
+        </div>
+      </div>
+      <div class="cfm-ad-video" style="position:relative;width:min(100%,300px);aspect-ratio:9 / 16;margin:22px auto 0;border-radius:28px;overflow:hidden;border:6px solid #0B3B39;background:#000000;box-shadow:0 28px 50px -22px rgba(11,59,57,0.6)">
+        <sc-if value="{{ adEn }}" hint-placeholder-val="{{ true }}"><video src="assets/ad.mp4" poster="assets/ad-poster.jpg" title="Colony Food Market video ad, English and Spanish" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" style="display:block;width:100%;height:100%;object-fit:cover;background:#000000"></video></sc-if>
+        <sc-if value="{{ adPa }}" hint-placeholder-val="{{ false }}"><video src="assets/ad-papiamento.mp4" poster="assets/ad-papiamento-poster.jpg" title="Colony Food Market video ad, Papiamento" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" style="display:block;width:100%;height:100%;object-fit:cover;background:#000000"></video></sc-if>
+      </div>
+    </div>
+
     <div class="cfm-photos cfm-sec" style="padding:0 22px 32px">
       <h2 class="cfm-h2" style="font-family:Outfit,sans-serif;font-weight:800;font-size:23px;margin:0 0 14px">{{ photosTitle }}</h2>
       <div class="cfm-store" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px">
@@ -545,6 +571,10 @@ const T = {
     promoSub: "Pasa riba bo caminda pa Baby Beach, haci un compra di $15, graba un baile corto den tienda i hiba un recuerdo bunita cu bo.",
     promoPrize: "Graba un video i haya un saco di ijs gratis",
     promoHint: "Primi play pa wak nos promo.",
+    adKicker: "Nos video",
+    adTitle: "Wak nos anuncio",
+    adSub: "Bo ta bai Baby Beach? Wak pakico Colony ta e stop perfecto riba bo caminda pa playa.",
+    adLangLabel: "Idioma di e video",
     promoHowTitle: "Con pa participa",
     promoSteps: ["Bin na Colony Food Market, riba e caminda pa Baby Beach.", "Graba un baile cortico den tienda, bo so of cu bo famia i amigonan.", "Comparti bo video riba Facebook, Instagram, TikTok, X (Twitter) of cualkier otro red social i tag Colony Food Market.", "Mustra nos bo post i haya un saco di ijs gratis."],
     photosTitle: "Nos tienda",
@@ -604,6 +634,10 @@ const T = {
     promoSub: "Stop by on your way to Baby Beach, make a $15 purchase, film a quick dance in the store and take home a fun memory.",
     promoPrize: "Make a video and get a free bag of ice",
     promoHint: "Tap play to watch our promo.",
+    adKicker: "Our video",
+    adTitle: "Watch our ad",
+    adSub: "Heading to Baby Beach? See why Colony is the perfect stop on your way to the beach.",
+    adLangLabel: "Video language",
     promoHowTitle: "How to join",
     promoSteps: ["Come to Colony Food Market, right on the road to Baby Beach.", "Film a short dance in the store, solo or with your crew.", "Share it on Facebook, Instagram, TikTok, X (Twitter) or any other social media, and tag Colony Food Market.", "Show us your post and get a free bag of ice."],
     photosTitle: "Our store",
@@ -663,6 +697,10 @@ const T = {
     promoSub: "Pasa camino a Baby Beach, haz una compra de $15, graba un baile corto en la tienda y llévate un recuerdo divertido.",
     promoPrize: "Graba un video y llévate una bolsa de hielo gratis",
     promoHint: "Toca play para ver nuestra promo.",
+    adKicker: "Nuestro video",
+    adTitle: "Mira nuestro anuncio",
+    adSub: "¿Vas a Baby Beach? Mira por qué Colony es la parada perfecta camino a la playa.",
+    adLangLabel: "Idioma del video",
     promoHowTitle: "Cómo participar",
     promoSteps: ["Ven a Colony Food Market, en la carretera a Baby Beach.", "Graba un baile corto en la tienda, solo o con tu grupo.", "Compártelo en Facebook, Instagram, TikTok, X (Twitter) o cualquier red social y etiqueta a Colony Food Market.", "Muéstranos tu publicación y llévate una bolsa de hielo gratis."],
     photosTitle: "Nuestra tienda",
@@ -722,6 +760,10 @@ const T = {
     promoSub: "Stop op weg naar Baby Beach, doe een aankoop van $15, film een korte dans in de winkel en neem een leuke herinnering mee naar huis.",
     promoPrize: "Maak een video en krijg een gratis zak ijs",
     promoHint: "Druk op play om onze promo te bekijken.",
+    adKicker: "Onze video",
+    adTitle: "Bekijk onze reclame",
+    adSub: "Op weg naar Baby Beach? Zie waarom Colony de perfecte stop is onderweg naar het strand.",
+    adLangLabel: "Taal van de video",
     promoHowTitle: "Zo doe je mee",
     promoSteps: ["Kom naar Colony Food Market, aan de weg naar Baby Beach.","Film een korte dans in de winkel, alleen of met je vrienden.","Deel je video op Facebook, Instagram, TikTok, X (Twitter) of andere sociale media en tag Colony Food Market.","Laat ons je post zien en krijg een gratis zak ijs."],
     photosTitle: "Onze winkel",
@@ -796,6 +838,7 @@ class Component extends DCLogic {
     const phone = this.props.phone ?? "+297 748 3926";
     let raw = phone.replace(/[^0-9]/g, "");
     const digits = raw.startsWith("297") ? raw : "297" + raw;
+    const adPa = !!this.state.adPa;
     const pa = this.pick("pa"), en = this.pick("en"), es = this.pick("es"), nl = this.pick("nl");
     const hours = this.props.hoursWeek ?? "11:00 – 20:00";
     const m = hours.match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);
@@ -830,7 +873,15 @@ class Component extends DCLogic {
       esPressed: String(this.lang === "es"),
       nlPressed: String(this.lang === "nl"),
       year: new Date().getFullYear(),
-      setVideo: this.setVideo
+      setVideo: this.setVideo,
+      adEn: !adPa,
+      adPa,
+      setAdEn: () => this.setState({ adPa: false }),
+      setAdPa: () => this.setState({ adPa: true }),
+      adEnPressed: String(!adPa),
+      adPaPressed: String(adPa),
+      adEnBg: adPa ? "transparent" : "#0B3B39", adEnFg: adPa ? "#5A7573" : "#FFFFFF",
+      adPaBg: adPa ? "#0B3B39" : "transparent", adPaFg: adPa ? "#FFFFFF" : "#5A7573"
     };
   }
 }

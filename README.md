@@ -5,6 +5,7 @@ A static website for Colony Food Market (Seroe Colorado 1525, Aruba), exported f
 - `index.html`: the main site (ENG / ESP / NED)
 - `how-to-find-us.html`: the animated route video on its own page
 - `assets/`: photos, logo, promo video
+- `assets/ad.mp4`, `assets/ad-papiamento.mp4`: the video ads ("Watch our ad" section, `#video`), web-sized 720×1280 copies of the full ads kept on the `claude/adoring-carson-3nviqk` branch in `ads/`
 - `support.js`, `image-slot.js`: the page runtime
 - `vendor/`: React 18.3.1, served from the site itself (no CDN dependency)
 - `animations-v3.js`, `route-video.js`, `route-film.js`: the route animation, precompiled from `src/*.jsx`
